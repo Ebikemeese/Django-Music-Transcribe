@@ -26,7 +26,20 @@
     <link rel="stylesheet" href="{% static 'index.css' %}">
     {% block extra_head %}{% endblock %}
 </head>
-<body class="min-h-screen bg-zinc-950 text-zinc-100 font-sans antialiased bg-studio-grid flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+<body class="relative min-h-screen bg-zinc-950 text-zinc-100 font-sans antialiased bg-studio-grid flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden">
+    <!-- Ambient Animated Background & Cursor FX Layer -->
+    <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <div class="animate-orb-slow absolute -top-32 -left-24 h-96 w-96 rounded-full bg-emerald-500/15 blur-3xl"></div>
+        <div class="animate-orb-reverse absolute top-1/3 -right-28 h-[28rem] w-[28rem] rounded-full bg-sky-500/10 blur-3xl"></div>
+        <div class="animate-orb-slow absolute -bottom-32 left-1/3 h-80 w-80 rounded-full bg-teal-500/10 blur-3xl"></div>
+        <div
+            id="cursor-spotlight"
+            class="absolute -translate-x-1/2 -translate-y-1/2 h-[34rem] w-[34rem] rounded-full opacity-0 transition-opacity duration-500"
+            style="background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, rgba(56, 189, 248, 0.06) 35%, transparent 70%);"
+        ></div>
+        <canvas id="bg-fx-canvas" class="h-full w-full"></canvas>
+    </div>
+
     <header class="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-xl">
         <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
             <a href="{% url 'index' %}" class="group flex items-center gap-3 focus:outline-none">
@@ -83,11 +96,11 @@
         </div>
     </header>
 
-    <main class="flex-1">
+    <main class="relative z-10 flex-1">
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="border-t border-zinc-800/70 bg-zinc-950/60">
+    <footer class="relative z-10 border-t border-zinc-800/70 bg-zinc-950/60">
         <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-zinc-500 sm:flex-row sm:px-6 lg:px-8">
             <p class="flex items-center gap-2">
                 <span class="inline-block h-2 w-2 rounded-full bg-emerald-500"></span>
@@ -108,6 +121,208 @@
             menuBtn.setAttribute('aria-expanded', String(!isOpen));
           });
         }
+      })();
+
+      (function () {
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const canvas = document.getElementById('bg-fx-canvas');
+        const spotlight = document.getElementById('cursor-spotlight');
+        if (!canvas || reducedMotion) return;
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let rafId = null;
+
+        const pointer = { x: -9999, y: -9999, smoothX: -9999, smoothY: -9999, active: false };
+        const glyphs = ['♪', '♫', '♩', '♬'];
+        const particles = [];
+        const trails = [];
+        const ripples = [];
+
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function createParticle() {
+          const isNote = Math.random() < 0.28;
+          return {
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.32,
+            vy: -0.15 - Math.random() * 0.28,
+            size: isNote ? 12 + Math.random() * 6 : 1.4 + Math.random() * 2,
+            alpha: isNote ? 0.16 + Math.random() * 0.14 : 0.2 + Math.random() * 0.35,
+            isNote: isNote,
+            glyph: glyphs[Math.floor(Math.random() * glyphs.length)],
+            hue: Math.random() < 0.7 ? '52, 211, 153' : '56, 189, 248'
+          };
+        }
+
+        function initParticles() {
+          particles.length = 0;
+          const count = Math.min(48, Math.max(22, Math.floor((width * height) / 32000)));
+          for (let i = 0; i < count; i++) {
+            particles.push(createParticle());
+          }
+        }
+
+        function spawnTrail(x, y) {
+          if (trails.length > 36) trails.shift();
+          const isNote = Math.random() < 0.22;
+          trails.push({
+            x: x + (Math.random() - 0.5) * 10,
+            y: y + (Math.random() - 0.5) * 10,
+            vx: (Math.random() - 0.5) * 0.7,
+            vy: -0.4 - Math.random() * 0.8,
+            life: 1,
+            decay: 0.025 + Math.random() * 0.02,
+            size: isNote ? 13 : 2 + Math.random() * 2.2,
+            isNote: isNote,
+            glyph: glyphs[Math.floor(Math.random() * glyphs.length)],
+            hue: Math.random() < 0.65 ? '52, 211, 153' : '56, 189, 248'
+          });
+        }
+
+        window.addEventListener('pointermove', function (e) {
+          if (!pointer.active) {
+            pointer.smoothX = e.clientX;
+            pointer.smoothY = e.clientY;
+            pointer.active = true;
+            if (spotlight) spotlight.style.opacity = '1';
+          }
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+          if (Math.random() < 0.55) {
+            spawnTrail(e.clientX, e.clientY);
+          }
+        }, { passive: true });
+
+        document.addEventListener('mouseleave', function () {
+          pointer.active = false;
+          if (spotlight) spotlight.style.opacity = '0';
+        });
+
+        window.addEventListener('pointerdown', function (e) {
+          ripples.push({ x: e.clientX, y: e.clientY, r: 6, maxR: 110, alpha: 0.45 });
+          for (let i = 0; i < 6; i++) {
+            spawnTrail(e.clientX, e.clientY);
+          }
+        }, { passive: true });
+
+        function tick() {
+          if (document.hidden) {
+            rafId = requestAnimationFrame(tick);
+            return;
+          }
+
+          ctx.clearRect(0, 0, width, height);
+
+          if (pointer.active) {
+            pointer.smoothX += (pointer.x - pointer.smoothX) * 0.14;
+            pointer.smoothY += (pointer.y - pointer.smoothY) * 0.14;
+            if (spotlight) {
+              spotlight.style.left = pointer.smoothX + 'px';
+              spotlight.style.top = pointer.smoothY + 'px';
+            }
+          }
+
+          // Update & draw ambient particles + cursor magnetic links
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (pointer.active) {
+              const dx = p.x - pointer.smoothX;
+              const dy = p.y - pointer.smoothY;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 150 && dist > 1) {
+                const force = (150 - dist) / 150;
+                p.x += (dx / dist) * force * 1.4;
+                p.y += (dy / dist) * force * 1.4;
+
+                ctx.beginPath();
+                ctx.moveTo(pointer.smoothX, pointer.smoothY);
+                ctx.lineTo(p.x, p.y);
+                ctx.strokeStyle = 'rgba(52, 211, 153, ' + (force * 0.18).toFixed(3) + ')';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+
+            if (p.y < -24) p.y = height + 20;
+            if (p.x < -24) p.x = width + 20;
+            if (p.x > width + 24) p.x = -20;
+
+            if (p.isNote) {
+              ctx.font = p.size + 'px "Plus Jakarta Sans", sans-serif';
+              ctx.fillStyle = 'rgba(' + p.hue + ', ' + p.alpha + ')';
+              ctx.fillText(p.glyph, p.x, p.y);
+            } else {
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(' + p.hue + ', ' + p.alpha + ')';
+              ctx.fill();
+            }
+          }
+
+          // Cursor wake particles
+          for (let i = trails.length - 1; i >= 0; i--) {
+            const t = trails[i];
+            t.x += t.vx;
+            t.y += t.vy;
+            t.life -= t.decay;
+            if (t.life <= 0) {
+              trails.splice(i, 1);
+              continue;
+            }
+            if (t.isNote) {
+              ctx.font = t.size + 'px "Plus Jakarta Sans", sans-serif';
+              ctx.fillStyle = 'rgba(' + t.hue + ', ' + (t.life * 0.55).toFixed(3) + ')';
+              ctx.fillText(t.glyph, t.x, t.y);
+            } else {
+              ctx.beginPath();
+              ctx.arc(t.x, t.y, t.size * t.life, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(' + t.hue + ', ' + (t.life * 0.65).toFixed(3) + ')';
+              ctx.fill();
+            }
+          }
+
+          // Click ripples
+          for (let i = ripples.length - 1; i >= 0; i--) {
+            const rp = ripples[i];
+            rp.r += 3.2;
+            rp.alpha *= 0.94;
+            if (rp.r >= rp.maxR || rp.alpha <= 0.015) {
+              ripples.splice(i, 1);
+              continue;
+            }
+            ctx.beginPath();
+            ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(52, 211, 153, ' + rp.alpha.toFixed(3) + ')';
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+          }
+
+          rafId = requestAnimationFrame(tick);
+        }
+
+        resize();
+        initParticles();
+        window.addEventListener('resize', function () {
+          resize();
+          initParticles();
+        });
+        rafId = requestAnimationFrame(tick);
       })();
     </script>
     {% block extra_scripts %}{% endblock %}
