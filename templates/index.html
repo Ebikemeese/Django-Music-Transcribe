@@ -1,62 +1,302 @@
 {% extends 'base.html' %}
 
+{% block title %}Giftweb · Transcribe MusicXML to Tonic Solfa{% endblock %}
+
 {% block content %}
-      <nav class="navbar navbar-expand-lg navbar-dark bg-dark d-flex" aria-label="Offcanvas navbar large">
-        <div class="container-fluid">
-          <a class="navbar-brand" href="#">Giftweb</a>
-          <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar2" aria-controls="offcanvasNavbar2" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasNavbar2" aria-labelledby="offcanvasNavbar2Label">
-            <div class="offcanvas-header">
-              <h5 class="offcanvas-title" id="offcanvasNavbar2Label">Offcanvas</h5>
-              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+<section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <!-- Left column: Editorial Hero -->
+        <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-300">
+                <span class="relative flex h-2 w-2">
+                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+                </span>
+                Automated SATB Solfa Transcription
             </div>
-            <div class="offcanvas-body">
-              <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
-                <li class="nav-item">
-                  <a class="nav-link active" aria-current="page" href="#">Home</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="#">Link</a>
-                </li>
-                <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    Dropdown
-                  </a>
-                  <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="#">Action</a></li>
-                    <li><a class="dropdown-item" href="#">Another action</a></li>
-                    <li>
-                      <hr class="dropdown-divider">
-                    </li>
-                    <li><a class="dropdown-item" href="#">Something else here</a></li>
-                  </ul>
-                </li>
-              </ul>
-              <form class="d-flex mt-3 mt-lg-0" role="search">
-                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-                <button class="btn btn-outline-success" type="submit">Search</button>
-              </form>
+
+            <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:leading-[1.1]">
+                Turn MusicXML scores into
+                <span class="bg-gradient-to-r from-emerald-300 via-teal-200 to-sky-300 bg-clip-text text-transparent">
+                    clean Tonic Solfa
+                </span>
+                in seconds.
+            </h1>
+
+            <p class="max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+                Upload your <code class="rounded bg-zinc-800/80 px-1.5 py-0.5 font-mono text-sm text-emerald-300">.xml</code> sheet music file and instantly extract separated <strong class="font-semibold text-zinc-200">Soprano, Alto, Tenor, and Bass</strong> tonic solfa notations ready for choir rehearsal.
+            </p>
+
+            <!-- Feature pills -->
+            <div class="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-3">
+                <div class="rounded-xl border border-zinc-800/90 bg-zinc-900/50 p-3.5 backdrop-blur-sm">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Key-Aware</div>
+                    <div class="mt-1 text-sm text-zinc-300">Auto key signature mapping</div>
+                </div>
+                <div class="rounded-xl border border-zinc-800/90 bg-zinc-900/50 p-3.5 backdrop-blur-sm">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-sky-400">4-Part SATB</div>
+                    <div class="mt-1 text-sm text-zinc-300">Treble &amp; Bass clef split</div>
+                </div>
+                <div class="col-span-2 sm:col-span-1 rounded-xl border border-zinc-800/90 bg-zinc-900/50 p-3.5 backdrop-blur-sm">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-amber-400">Rehearsal Ready</div>
+                    <div class="mt-1 text-sm text-zinc-300">Copy &amp; export parts</div>
+                </div>
             </div>
-          </div>
+
+            <!-- Solfa preview strip -->
+            <div class="hidden sm:flex items-center gap-3 rounded-2xl border border-zinc-800/70 bg-zinc-900/40 px-4 py-3 text-xs text-zinc-400">
+                <span class="font-semibold text-zinc-300">Sample output:</span>
+                <div class="flex flex-wrap gap-1.5 font-mono">
+                    <span class="rounded-md bg-emerald-500/10 px-2 py-0.5 text-emerald-300 border border-emerald-500/20">do</span>
+                    <span class="rounded-md bg-zinc-800 px-2 py-0.5 text-zinc-200">re</span>
+                    <span class="rounded-md bg-zinc-800 px-2 py-0.5 text-zinc-200">mi</span>
+                    <span class="rounded-md bg-zinc-800 px-2 py-0.5 text-zinc-200">fa</span>
+                    <span class="rounded-md bg-teal-500/10 px-2 py-0.5 text-teal-300 border border-teal-500/20">so</span>
+                    <span class="rounded-md bg-zinc-800 px-2 py-0.5 text-zinc-200">la</span>
+                    <span class="rounded-md bg-zinc-800 px-2 py-0.5 text-zinc-200">ti</span>
+                    <span class="rounded-md bg-emerald-500/10 px-2 py-0.5 text-emerald-300 border border-emerald-500/20">do</span>
+                </div>
+            </div>
         </div>
-      </nav>
 
-      <div class="form">
-        <form action="" method="POST" enctype="multipart/form-data">
-            <div class="title">
-              <p>Giftweb Transcribe</p>
-            </div>
-            {% csrf_token %}
-            <p style="color: white; margin-bottom: -2px; margin-left: 2rem;">Enter Song name:</p>
-            <input class="input" type="text" name="name" placeholder="Song name"><br>
-            <p style="color: white; margin-bottom: -2px; margin-left: 2rem;">Import Xml file:</p>
-            <input class="input" type="file" name="file"><br>
-            <div class="submit">
-              <button type="submit" style="color: white; background-color: rgb(11, 156, 84); border: none; border-radius: 2px; margin-left: 2rem;">Upload</button>
-            </div>
-        </form>
-      </div>
+        <!-- Right column: Upload Card -->
+        <div class="lg:col-span-6">
+            <div class="relative rounded-2xl border border-zinc-800 bg-zinc-900/80 p-6 shadow-2xl shadow-black/50 backdrop-blur-xl sm:p-8">
+                <div class="absolute -inset-px -z-10 rounded-2xl bg-gradient-to-b from-emerald-500/15 via-transparent to-transparent blur-sm"></div>
 
+                <div class="mb-6 flex items-center justify-between border-b border-zinc-800 pb-5">
+                    <div>
+                        <h2 class="text-xl font-bold text-white">Giftweb Transcribe</h2>
+                        <p class="mt-1 text-sm text-zinc-400">Upload a MusicXML score to generate SATB solfa</p>
+                    </div>
+                    <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <form id="transcribe-form" action="" method="POST" enctype="multipart/form-data" class="space-y-5">
+                    {% csrf_token %}
+
+                    <!-- Song Name -->
+                    <div>
+                        <label for="song-name" class="mb-2 block text-sm font-medium text-zinc-200">
+                            Song name
+                        </label>
+                        <div class="relative">
+                            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-zinc-500">
+                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                </svg>
+                            </div>
+                            <input
+                                id="song-name"
+                                type="text"
+                                name="name"
+                                required
+                                placeholder="e.g. Praise to the Lord (SDAH 1)"
+                                class="w-full rounded-xl border border-zinc-700/80 bg-zinc-950/80 py-3 pl-10 pr-4 text-sm text-white placeholder-zinc-500 transition focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/25"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- File Upload Dropzone -->
+                    <div>
+                        <label for="xml-file-input" class="mb-2 block text-sm font-medium text-zinc-200">
+                            MusicXML file
+                        </label>
+                        <div
+                            id="drop-zone"
+                            class="group relative flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-zinc-700/90 bg-zinc-950/60 px-6 py-8 text-center transition-all hover:border-emerald-500/70 hover:bg-zinc-900/80"
+                        >
+                            <input
+                                id="xml-file-input"
+                                type="file"
+                                name="file"
+                                accept=".xml,.musicxml,text/xml,application/xml"
+                                required
+                                class="sr-only"
+                            >
+
+                            <div id="drop-default" class="flex flex-col items-center">
+                                <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-zinc-700 bg-zinc-900 text-zinc-400 transition-colors group-hover:border-emerald-500/40 group-hover:bg-emerald-500/10 group-hover:text-emerald-400">
+                                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                                    </svg>
+                                </div>
+                                <p class="text-sm font-medium text-zinc-200">
+                                    <span class="text-emerald-400 underline decoration-emerald-500/40 underline-offset-4">Click to upload</span> or drag and drop
+                                </p>
+                                <p class="mt-1 text-xs text-zinc-500">MusicXML files (<span class="font-mono text-zinc-400">.xml</span>, <span class="font-mono text-zinc-400">.musicxml</span>)</p>
+                            </div>
+
+                            <div id="drop-selected" class="hidden w-full items-center justify-between gap-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-left">
+                                <div class="flex min-w-0 items-center gap-3">
+                                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-300">
+                                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p id="selected-file-name" class="truncate text-sm font-semibold text-white"></p>
+                                        <p id="selected-file-size" class="text-xs text-emerald-300/80"></p>
+                                    </div>
+                                </div>
+                                <button
+                                    type="button"
+                                    id="clear-file-btn"
+                                    class="shrink-0 rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-xs font-medium text-zinc-300 transition hover:border-zinc-600 hover:text-white"
+                                >
+                                    Change
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button
+                        id="submit-btn"
+                        type="submit"
+                        class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-5 py-3.5 text-sm font-semibold text-zinc-950 shadow-lg shadow-emerald-500/20 transition-all hover:from-emerald-400 hover:to-teal-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-zinc-900 disabled:cursor-not-allowed disabled:opacity-70"
+                    >
+                        <svg id="submit-icon" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                        </svg>
+                        <svg id="submit-spinner" class="hidden h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                        </svg>
+                        <span id="submit-label">Upload &amp; Transcribe</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How it works -->
+<section id="how-it-works" class="border-t border-zinc-800/70 bg-zinc-900/30">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+        <div class="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <div>
+                <h2 class="text-xl font-bold tracking-tight text-white sm:text-2xl">How it works</h2>
+                <p class="mt-1 text-sm text-zinc-400">Three quick steps from sheet music XML to choir-ready tonic solfa.</p>
+            </div>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-3">
+            <div class="rounded-2xl border border-zinc-800/80 bg-zinc-900/60 p-6">
+                <div class="mb-4 flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/15 font-mono text-sm font-bold text-emerald-300 border border-emerald-500/25">01</div>
+                <h3 class="text-base font-semibold text-white">Import MusicXML</h3>
+                <p class="mt-2 text-sm leading-relaxed text-zinc-400">Export your hymn or choral arrangement as a MusicXML (<code class="font-mono text-zinc-300">.xml</code>) file from MuseScore, Finale, or Sibelius and drop it above.</p>
+            </div>
+            <div class="rounded-2xl border border-zinc-800/80 bg-zinc-900/60 p-6">
+                <div class="mb-4 flex h-9 w-9 items-center justify-center rounded-lg bg-sky-500/15 font-mono text-sm font-bold text-sky-300 border border-sky-500/25">02</div>
+                <h3 class="text-base font-semibold text-white">Key &amp; Clef Parsing</h3>
+                <p class="mt-2 text-sm leading-relaxed text-zinc-400">Giftweb reads the score's key signature and separates Treble (G clef) and Bass (F clef) voices into Soprano, Alto, Tenor, and Bass.</p>
+            </div>
+            <div class="rounded-2xl border border-zinc-800/80 bg-zinc-900/60 p-6">
+                <div class="mb-4 flex h-9 w-9 items-center justify-center rounded-lg bg-amber-500/15 font-mono text-sm font-bold text-amber-300 border border-amber-500/25">03</div>
+                <h3 class="text-base font-semibold text-white">Inspect, Copy &amp; Share</h3>
+                <p class="mt-2 text-sm leading-relaxed text-zinc-400">View every voice side-by-side or focus on one part at a time, adjust reading size, copy individual parts, or download a formatted text sheet.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  (function () {
+    const form = document.getElementById('transcribe-form');
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('xml-file-input');
+    const songNameInput = document.getElementById('song-name');
+    const dropDefault = document.getElementById('drop-default');
+    const dropSelected = document.getElementById('drop-selected');
+    const fileNameEl = document.getElementById('selected-file-name');
+    const fileSizeEl = document.getElementById('selected-file-size');
+    const clearBtn = document.getElementById('clear-file-btn');
+    const submitBtn = document.getElementById('submit-btn');
+    const submitIcon = document.getElementById('submit-icon');
+    const submitSpinner = document.getElementById('submit-spinner');
+    const submitLabel = document.getElementById('submit-label');
+
+    function formatBytes(bytes) {
+      if (!bytes) return '0 B';
+      const units = ['B', 'KB', 'MB'];
+      const i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+      return (bytes / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 1) + ' ' + units[i];
+    }
+
+    function updateFilePreview(file) {
+      if (!file) {
+        dropDefault.classList.remove('hidden');
+        dropSelected.classList.add('hidden');
+        dropSelected.classList.remove('flex');
+        return;
+      }
+      fileNameEl.textContent = file.name;
+      fileSizeEl.textContent = formatBytes(file.size) + ' · Ready to transcribe';
+      dropDefault.classList.add('hidden');
+      dropSelected.classList.remove('hidden');
+      dropSelected.classList.add('flex');
+
+      // Suggest a song name from filename if the name input is empty
+      if (songNameInput && !songNameInput.value.trim()) {
+        songNameInput.value = file.name.replace(/\.(musicxml|xml)$/i, '').replace(/[_-]+/g, ' ');
+      }
+    }
+
+    dropZone.addEventListener('click', function (e) {
+      if (e.target === clearBtn || clearBtn.contains(e.target)) return;
+      fileInput.click();
+    });
+
+    fileInput.addEventListener('change', function () {
+      updateFilePreview(fileInput.files[0]);
+    });
+
+    clearBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      fileInput.value = '';
+      updateFilePreview(null);
+      fileInput.click();
+    });
+
+    ['dragenter', 'dragover'].forEach(function (eventName) {
+      dropZone.addEventListener(eventName, function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        dropZone.classList.add('border-emerald-400', 'bg-emerald-500/5');
+      });
+    });
+
+    ['dragleave', 'drop'].forEach(function (eventName) {
+      dropZone.addEventListener(eventName, function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        dropZone.classList.remove('border-emerald-400', 'bg-emerald-500/5');
+      });
+    });
+
+    dropZone.addEventListener('drop', function (e) {
+      const files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files.length > 0) {
+        const dt = new DataTransfer();
+        dt.items.add(files[0]);
+        fileInput.files = dt.files;
+        updateFilePreview(files[0]);
+      }
+    });
+
+    form.addEventListener('submit', function () {
+      submitBtn.disabled = true;
+      submitIcon.classList.add('hidden');
+      submitSpinner.classList.remove('hidden');
+      submitLabel.textContent = 'Transcribing score...';
+    });
+  })();
+</script>
 {% endblock %}

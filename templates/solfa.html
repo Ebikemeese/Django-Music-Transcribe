@@ -1,72 +1,424 @@
 {% extends 'base.html' %}
 
+{% block title %}Tonic Solfa · Giftweb Transcribe{% endblock %}
+
+{% block nav_actions %}
+<a href="{% url 'index' %}" class="ml-2 inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 py-2 text-sm font-semibold text-zinc-950 shadow-sm shadow-emerald-500/20 transition hover:bg-emerald-400">
+    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+    </svg>
+    New Transcription
+</a>
+{% endblock %}
+
+{% block mobile_nav_actions %}
+<a href="{% url 'index' %}" class="mt-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-2 text-sm font-semibold text-zinc-950">
+    New Transcription
+</a>
+{% endblock %}
+
 {% block content %}
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark d-flex" aria-label="Offcanvas navbar large">
-        <div class="container-fluid">
-          <a class="navbar-brand" href="#">Giftweb</a>
-          <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar2" aria-controls="offcanvasNavbar2" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasNavbar2" aria-labelledby="offcanvasNavbar2Label">
-            <div class="offcanvas-header">
-              <h5 class="offcanvas-title" id="offcanvasNavbar2Label">Offcanvas</h5>
-              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+<section class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+    <!-- Top Header & Actions -->
+    <div class="mb-8 flex flex-col gap-5 border-b border-zinc-800/80 pb-6 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+            <a href="{% url 'index' %}" class="mb-3 inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 transition hover:text-emerald-300">
+                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                </svg>
+                Back to upload
+            </a>
+            <div class="flex flex-wrap items-center gap-3">
+                <h1 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                    SATB Tonic Solfa
+                </h1>
+                <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
+                    Transcription Ready
+                </span>
             </div>
-            <div class="offcanvas-body">
-              <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
-                <li class="nav-item">
-                  <a class="nav-link active" aria-current="page" href="#">Home</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="#">Link</a>
-                </li>
-                <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    Dropdown
-                  </a>
-                  <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="#">Action</a></li>
-                    <li><a class="dropdown-item" href="#">Another action</a></li>
-                    <li>
-                      <hr class="dropdown-divider">
-                    </li>
-                    <li><a class="dropdown-item" href="#">Something else here</a></li>
-                  </ul>
-                </li>
-              </ul>
-              <form class="d-flex mt-3 mt-lg-0" role="search">
-                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-                <button class="btn btn-outline-success" type="submit">Search</button>
-              </form>
+            <p class="mt-1.5 text-sm text-zinc-400">
+                Inspect, copy, or export separated Soprano, Alto, Tenor, and Bass notations.
+            </p>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2.5">
+            <button
+                type="button"
+                id="copy-all-btn"
+                class="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2.5 text-sm font-medium text-zinc-100 transition hover:border-emerald-500/50 hover:bg-zinc-800"
+            >
+                <svg class="h-4 w-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+                <span>Copy All SATB</span>
+            </button>
+
+            <button
+                type="button"
+                id="download-txt-btn"
+                class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-zinc-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400"
+            >
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                <span>Download .txt</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Toolbar: Voice Filter, Layout Toggle & Font Size -->
+    <div class="mb-6 flex flex-col gap-3 rounded-2xl border border-zinc-800/80 bg-zinc-900/60 p-3 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
+        <!-- Voice filter pills -->
+        <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter voices">
+            <button type="button" data-filter="all" class="filter-pill rounded-lg bg-zinc-800 px-3 py-1.5 text-xs font-semibold text-white transition">
+                All Voices
+            </button>
+            <button type="button" data-filter="soprano" class="filter-pill rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-400 transition hover:bg-zinc-800/70 hover:text-zinc-200">
+                Soprano
+            </button>
+            <button type="button" data-filter="alto" class="filter-pill rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-400 transition hover:bg-zinc-800/70 hover:text-zinc-200">
+                Alto
+            </button>
+            <button type="button" data-filter="tenor" class="filter-pill rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-400 transition hover:bg-zinc-800/70 hover:text-zinc-200">
+                Tenor
+            </button>
+            <button type="button" data-filter="bass" class="filter-pill rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-400 transition hover:bg-zinc-800/70 hover:text-zinc-200">
+                Bass
+            </button>
+        </div>
+
+        <!-- View controls -->
+        <div class="flex items-center justify-between gap-3 sm:justify-end">
+            <div class="flex items-center rounded-lg border border-zinc-800 bg-zinc-950/70 p-0.5">
+                <button type="button" id="font-dec" title="Decrease font size" class="rounded-md px-2.5 py-1 text-xs font-semibold text-zinc-400 transition hover:bg-zinc-800 hover:text-white">A-</button>
+                <span class="px-1 text-[11px] text-zinc-600">|</span>
+                <button type="button" id="font-inc" title="Increase font size" class="rounded-md px-2.5 py-1 text-xs font-semibold text-zinc-400 transition hover:bg-zinc-800 hover:text-white">A+</button>
             </div>
+
+            <div class="hidden md:flex items-center rounded-lg border border-zinc-800 bg-zinc-950/70 p-0.5">
+                <button type="button" id="layout-grid" class="layout-btn rounded-md bg-zinc-800 px-2.5 py-1 text-xs font-medium text-white transition" title="2-column grid">
+                    Grid
+                </button>
+                <button type="button" id="layout-stack" class="layout-btn rounded-md px-2.5 py-1 text-xs font-medium text-zinc-400 transition hover:text-white" title="Full-width stack">
+                    Stacked
+                </button>
             </div>
         </div>
-    </nav>
+    </div>
 
-    <h4 style="color: white">Welcome, These are your solfa notations</h4>
-    <form class="from">
-        <P style="color: white">Soprano solfa:</P>
-        <textarea name="text" id="" rows="" cols="50">
-            {{ soprano_solfa }}
-        </textarea>
-    </form>
-    <form class="from">
-        <P style="color: white">Alto solfa:</P>
-        <textarea name="text" id="" rows="" cols="50">
-            {{ alto_solfa }}
-        </textarea>
-    </form>
-    <form class="from">
-        <P style="color: white">Tenor solfa:</P>
-        <textarea name="text" id="" rows="" cols="50">
-            {{ tenor_solfa }}
-        </textarea>
-    </form>
-    <form class="from">
-        <P style="color: white">Bass solfa:</P>
-        <textarea name="text" id="" rows="" cols="50">
-            {{ bass_solfa }}
-        </textarea>
-    </form>
-    <!--<a href="mailto:ebikemeese@gmail.com?">Send me a Mail</a>-->
+    <!-- SATB Cards Grid -->
+    <div id="voices-container" class="grid gap-5 md:grid-cols-2">
+        <!-- Soprano -->
+        <article data-voice-card="soprano" data-voice-label="Soprano" class="flex flex-col rounded-2xl border border-zinc-800/90 bg-zinc-900/75 shadow-xl shadow-black/30 backdrop-blur-sm transition hover:border-emerald-500/40">
+            <div class="flex items-center justify-between border-b border-zinc-800/80 px-5 py-4">
+                <div class="flex items-center gap-3">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/15 font-mono text-sm font-bold text-emerald-300">S</span>
+                    <div>
+                        <h2 class="text-sm font-bold text-white">Soprano</h2>
+                        <p class="text-xs text-zinc-400">Treble clef · Upper voice</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span data-note-count class="rounded-full bg-zinc-800 px-2.5 py-0.5 font-mono text-[11px] text-zinc-300">0 notes</span>
+                    <button type="button" data-copy-voice class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700/80 bg-zinc-950/70 px-2.5 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-emerald-500/50 hover:text-white">
+                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                        <span>Copy</span>
+                    </button>
+                </div>
+            </div>
+            <div class="flex-1 p-4 sm:p-5">
+                <textarea
+                    data-solfa-input
+                    readonly
+                    spellcheck="false"
+                    aria-label="Soprano solfa notation"
+                    rows="5"
+                    class="solfa-scroll w-full resize-y rounded-xl border border-zinc-800 bg-zinc-950/90 p-4 font-mono text-sm leading-7 tracking-wide text-emerald-200 focus:border-emerald-500/60 focus:outline-none"
+                >{{ soprano_solfa|default_if_none:"" }}</textarea>
+                <p data-empty-msg class="hidden mt-2 text-xs text-zinc-500">No notes detected for Soprano in this MusicXML file.</p>
+            </div>
+        </article>
+
+        <!-- Alto -->
+        <article data-voice-card="alto" data-voice-label="Alto" class="flex flex-col rounded-2xl border border-zinc-800/90 bg-zinc-900/75 shadow-xl shadow-black/30 backdrop-blur-sm transition hover:border-sky-500/40">
+            <div class="flex items-center justify-between border-b border-zinc-800/80 px-5 py-4">
+                <div class="flex items-center gap-3">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-sky-500/30 bg-sky-500/15 font-mono text-sm font-bold text-sky-300">A</span>
+                    <div>
+                        <h2 class="text-sm font-bold text-white">Alto</h2>
+                        <p class="text-xs text-zinc-400">Treble clef · Inner voice</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span data-note-count class="rounded-full bg-zinc-800 px-2.5 py-0.5 font-mono text-[11px] text-zinc-300">0 notes</span>
+                    <button type="button" data-copy-voice class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700/80 bg-zinc-950/70 px-2.5 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-sky-500/50 hover:text-white">
+                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                        <span>Copy</span>
+                    </button>
+                </div>
+            </div>
+            <div class="flex-1 p-4 sm:p-5">
+                <textarea
+                    data-solfa-input
+                    readonly
+                    spellcheck="false"
+                    aria-label="Alto solfa notation"
+                    rows="5"
+                    class="solfa-scroll w-full resize-y rounded-xl border border-zinc-800 bg-zinc-950/90 p-4 font-mono text-sm leading-7 tracking-wide text-sky-200 focus:border-sky-500/60 focus:outline-none"
+                >{{ alto_solfa|default_if_none:"" }}</textarea>
+                <p data-empty-msg class="hidden mt-2 text-xs text-zinc-500">No notes detected for Alto in this MusicXML file.</p>
+            </div>
+        </article>
+
+        <!-- Tenor -->
+        <article data-voice-card="tenor" data-voice-label="Tenor" class="flex flex-col rounded-2xl border border-zinc-800/90 bg-zinc-900/75 shadow-xl shadow-black/30 backdrop-blur-sm transition hover:border-amber-500/40">
+            <div class="flex items-center justify-between border-b border-zinc-800/80 px-5 py-4">
+                <div class="flex items-center gap-3">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-amber-500/30 bg-amber-500/15 font-mono text-sm font-bold text-amber-300">T</span>
+                    <div>
+                        <h2 class="text-sm font-bold text-white">Tenor</h2>
+                        <p class="text-xs text-zinc-400">Bass clef · Inner voice</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span data-note-count class="rounded-full bg-zinc-800 px-2.5 py-0.5 font-mono text-[11px] text-zinc-300">0 notes</span>
+                    <button type="button" data-copy-voice class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700/80 bg-zinc-950/70 px-2.5 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-amber-500/50 hover:text-white">
+                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                        <span>Copy</span>
+                    </button>
+                </div>
+            </div>
+            <div class="flex-1 p-4 sm:p-5">
+                <textarea
+                    data-solfa-input
+                    readonly
+                    spellcheck="false"
+                    aria-label="Tenor solfa notation"
+                    rows="5"
+                    class="solfa-scroll w-full resize-y rounded-xl border border-zinc-800 bg-zinc-950/90 p-4 font-mono text-sm leading-7 tracking-wide text-amber-200 focus:border-amber-500/60 focus:outline-none"
+                >{{ tenor_solfa|default_if_none:"" }}</textarea>
+                <p data-empty-msg class="hidden mt-2 text-xs text-zinc-500">No notes detected for Tenor in this MusicXML file.</p>
+            </div>
+        </article>
+
+        <!-- Bass -->
+        <article data-voice-card="bass" data-voice-label="Bass" class="flex flex-col rounded-2xl border border-zinc-800/90 bg-zinc-900/75 shadow-xl shadow-black/30 backdrop-blur-sm transition hover:border-violet-500/40">
+            <div class="flex items-center justify-between border-b border-zinc-800/80 px-5 py-4">
+                <div class="flex items-center gap-3">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-violet-500/30 bg-violet-500/15 font-mono text-sm font-bold text-violet-300">B</span>
+                    <div>
+                        <h2 class="text-sm font-bold text-white">Bass</h2>
+                        <p class="text-xs text-zinc-400">Bass clef · Lower voice</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span data-note-count class="rounded-full bg-zinc-800 px-2.5 py-0.5 font-mono text-[11px] text-zinc-300">0 notes</span>
+                    <button type="button" data-copy-voice class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700/80 bg-zinc-950/70 px-2.5 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-violet-500/50 hover:text-white">
+                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                        <span>Copy</span>
+                    </button>
+                </div>
+            </div>
+            <div class="flex-1 p-4 sm:p-5">
+                <textarea
+                    data-solfa-input
+                    readonly
+                    spellcheck="false"
+                    aria-label="Bass solfa notation"
+                    rows="5"
+                    class="solfa-scroll w-full resize-y rounded-xl border border-zinc-800 bg-zinc-950/90 p-4 font-mono text-sm leading-7 tracking-wide text-violet-200 focus:border-violet-500/60 focus:outline-none"
+                >{{ bass_solfa|default_if_none:"" }}</textarea>
+                <p data-empty-msg class="hidden mt-2 text-xs text-zinc-500">No notes detected for Bass in this MusicXML file.</p>
+            </div>
+        </article>
+    </div>
+</section>
+
+<!-- Toast Notification -->
+<div id="toast" class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-4 opacity-0 transition-all duration-200">
+    <div class="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-zinc-900/95 px-4 py-2.5 text-sm font-medium text-emerald-300 shadow-2xl backdrop-blur-md">
+        <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+        <span id="toast-message">Copied to clipboard</span>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  (function () {
+    const cards = Array.from(document.querySelectorAll('[data-voice-card]'));
+    const container = document.getElementById('voices-container');
+    const filterPills = Array.from(document.querySelectorAll('.filter-pill'));
+    const layoutGridBtn = document.getElementById('layout-grid');
+    const layoutStackBtn = document.getElementById('layout-stack');
+    const fontIncBtn = document.getElementById('font-inc');
+    const fontDecBtn = document.getElementById('font-dec');
+    const copyAllBtn = document.getElementById('copy-all-btn');
+    const downloadBtn = document.getElementById('download-txt-btn');
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toast-message');
+
+    const fontSizes = ['text-xs', 'text-sm', 'text-base', 'text-lg'];
+    let fontIdx = 1;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastMessage.textContent = msg;
+      toast.classList.remove('translate-y-4', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2200);
+    }
+
+    function autoSizeTextarea(textarea) {
+      textarea.style.height = 'auto';
+      textarea.style.height = Math.max(130, Math.min(textarea.scrollHeight + 4, 340)) + 'px';
+    }
+
+    // Initialize each voice card: trim leading space, count notes, auto-size, wire copy
+    cards.forEach(function (card) {
+      const textarea = card.querySelector('[data-solfa-input]');
+      const countEl = card.querySelector('[data-note-count]');
+      const emptyMsg = card.querySelector('[data-empty-msg]');
+      const copyBtn = card.querySelector('[data-copy-voice]');
+      const label = card.getAttribute('data-voice-label');
+
+      const cleaned = textarea.value.trim();
+      textarea.value = cleaned;
+
+      const tokens = cleaned ? cleaned.split(/\s+/).filter(Boolean) : [];
+      countEl.textContent = tokens.length + (tokens.length === 1 ? ' note' : ' notes');
+
+      if (!tokens.length) {
+        emptyMsg.classList.remove('hidden');
+      }
+
+      autoSizeTextarea(textarea);
+
+      copyBtn.addEventListener('click', function () {
+        navigator.clipboard.writeText(textarea.value || '').then(function () {
+          const span = copyBtn.querySelector('span');
+          const orig = span.textContent;
+          span.textContent = 'Copied';
+          showToast(label + ' solfa copied to clipboard');
+          setTimeout(function () {
+            span.textContent = orig;
+          }, 1500);
+        });
+      });
+    });
+
+    // Voice filter pills
+    filterPills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        const target = pill.getAttribute('data-filter');
+        filterPills.forEach(function (p) {
+          p.classList.remove('bg-zinc-800', 'text-white', 'font-semibold');
+          p.classList.add('text-zinc-400', 'font-medium');
+        });
+        pill.classList.add('bg-zinc-800', 'text-white', 'font-semibold');
+        pill.classList.remove('text-zinc-400', 'font-medium');
+
+        cards.forEach(function (card) {
+          const voice = card.getAttribute('data-voice-card');
+          const show = target === 'all' || voice === target;
+          card.classList.toggle('hidden', !show);
+        });
+
+        // Expand single filtered voice across full width on desktop
+        if (target !== 'all') {
+          container.classList.remove('md:grid-cols-2');
+        } else if (!layoutStackBtn || !layoutStackBtn.classList.contains('bg-zinc-800')) {
+          container.classList.add('md:grid-cols-2');
+        }
+      });
+    });
+
+    // Grid vs Stacked toggle
+    if (layoutGridBtn && layoutStackBtn) {
+      layoutGridBtn.addEventListener('click', function () {
+        container.classList.add('md:grid-cols-2');
+        layoutGridBtn.classList.add('bg-zinc-800', 'text-white');
+        layoutGridBtn.classList.remove('text-zinc-400');
+        layoutStackBtn.classList.remove('bg-zinc-800', 'text-white');
+        layoutStackBtn.classList.add('text-zinc-400');
+      });
+
+      layoutStackBtn.addEventListener('click', function () {
+        container.classList.remove('md:grid-cols-2');
+        layoutStackBtn.classList.add('bg-zinc-800', 'text-white');
+        layoutStackBtn.classList.remove('text-zinc-400');
+        layoutGridBtn.classList.remove('bg-zinc-800', 'text-white');
+        layoutGridBtn.classList.add('text-zinc-400');
+      });
+    }
+
+    // Font size controls
+    function applyFontSize() {
+      cards.forEach(function (card) {
+        const ta = card.querySelector('[data-solfa-input]');
+        fontSizes.forEach(function (cls) { ta.classList.remove(cls); });
+        ta.classList.add(fontSizes[fontIdx]);
+        autoSizeTextarea(ta);
+      });
+    }
+
+    fontIncBtn.addEventListener('click', function () {
+      if (fontIdx < fontSizes.length - 1) {
+        fontIdx++;
+        applyFontSize();
+      }
+    });
+
+    fontDecBtn.addEventListener('click', function () {
+      if (fontIdx > 0) {
+        fontIdx--;
+        applyFontSize();
+      }
+    });
+
+    // Build combined SATB text
+    function buildAllSolfaText() {
+      return cards.map(function (card) {
+        const label = card.getAttribute('data-voice-label').toUpperCase();
+        const val = card.querySelector('[data-solfa-input]').value.trim() || '(no notes)';
+        return label + ':\n' + val;
+      }).join('\n\n');
+    }
+
+    copyAllBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(buildAllSolfaText()).then(function () {
+        showToast('All SATB parts copied to clipboard');
+      });
+    });
+
+    downloadBtn.addEventListener('click', function () {
+      const content = 'GIFTWEB TONIC SOLFA TRANSCRIPTION\n==================================\n\n' + buildAllSolfaText() + '\n';
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'tonic-solfa-satb.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded tonic-solfa-satb.txt');
+    });
+  })();
+</script>
 {% endblock %}
